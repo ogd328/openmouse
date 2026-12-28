@@ -25,7 +25,17 @@
   is ever written to the keyboard: the code only accepts four read commands.
 - A source link and a note about this fork under Settings > About, and `start.cmd` for Windows.
 
-### Run it on Windows
+### Download for Windows / ダウンロード
+
+Get `OpenMouse-Angle-…-windows.zip` from [Releases](https://github.com/ogd328/openmouse/releases/latest), extract all of
+it and open `OpenMouse-Angle.exe`. Needs Chrome or Edge, nothing to install. The exe is not signed, so Windows may warn
+you. It only serves the app to your own PC, and its source is in `packaging/windows/`. The zip also contains the
+complete source and all license texts.
+
+[Releases](https://github.com/ogd328/openmouse/releases/latest) の zip を**すべて展開**して、`OpenMouse-Angle.exe` を開いてください。
+インストールは不要で、Chrome か Edge で動きます。署名のない exe なので、Windows の警告が出ることがあります。
+
+### Build it yourself
 
 Needs [Node.js](https://nodejs.org/) and Chrome.
 
@@ -35,7 +45,7 @@ npx vite build
 ```
 
 Then open `start.cmd`. It serves the app on `http://localhost:5178` and opens it in Chrome. After changing the
-code, run `npx vite build` again.
+code, run `npx vite build` again. `packaging/windows/make-zip.py` builds the zip above.
 
 The original README follows.
 

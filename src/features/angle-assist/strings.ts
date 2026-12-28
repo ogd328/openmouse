@@ -35,7 +35,7 @@ const en = {
   writeFailed: "The mouse did not confirm the change. Check the connection and try again.",
   pending: "Apply or discard your other changes first.",
   forkTitle: "Unofficial modified version",
-  forkBody: "OpenMouse with Angle assist added, modified on 2026-12-28. Not made or supported by the OpenMouse project. Licensed under the GNU AGPL-3.0, without warranty.",
+  forkBody: "OpenMouse with Angle assist and a view of the Magger68 keyboard added, modified on 2026-12-28. Not made or supported by the OpenMouse project. Licensed under the GNU AGPL-3.0, without warranty.",
   forkSource: "Source code",
 } as const;
 
@@ -75,7 +75,7 @@ const ja: Record<AngleString, string> = {
   writeFailed: "マウスから書き込み完了の返事がありません。接続を確かめて、もう一度試してください。",
   pending: "先に、ほかの変更を適用するか取り消してください。",
   forkTitle: "非公式の改変版",
-  forkBody: "OpenMouse に角度アシストを加えたものです（2026-12-28 改変）。OpenMouse プロジェクトの制作・サポートではありません。ライセンスは GNU AGPL-3.0、無保証です。",
+  forkBody: "OpenMouse に角度アシストとキーボード Magger68 の表示を加えたものです（2026-12-28 改変）。OpenMouse プロジェクトの制作・サポートではありません。ライセンスは GNU AGPL-3.0、無保証です。",
   forkSource: "ソースコード",
 };
 

@@ -2,6 +2,7 @@ import { SUPPORTED_HID_FILTERS } from "@openmouse/protocol/drivers/vendors";
 import { SUPPORTED_HID_FILTERS as KEYBOARD_HID_FILTERS } from "@openmouse/keyboard-protocol/drivers";
 import { KEYCHRON_CONFIG_USAGE, KEYCHRON_CONFIG_USAGE_PAGE, KEYCHRON_HE_PRODUCTS, KEYCHRON_VENDOR_ID } from "@openmouse/keyboard-protocol/keychron";
 import { keychronHallEffectEnabled } from "./keychron-flag.ts";
+import { MAGGER68_FILTER } from "./magger-keyboard.ts";
 
 /**
  * The Basilisk V3 Pro in Bluetooth mode. It enumerates under Razer's Bluetooth
@@ -22,5 +23,5 @@ export const KEYCHRON_HID_FILTERS: HIDDeviceFilter[] = Object.keys(KEYCHRON_HE_P
 /** Keychron filters are offered only behind the experimental flag, read when the app loads. */
 export const HID_FILTERS: HIDDeviceFilter[] = [
   ...SUPPORTED_HID_FILTERS, ...KEYBOARD_HID_FILTERS, ...(keychronHallEffectEnabled() ? KEYCHRON_HID_FILTERS : []),
-  BASILISK_V3_PRO_BLUETOOTH,
+  BASILISK_V3_PRO_BLUETOOTH, MAGGER68_FILTER,
 ];

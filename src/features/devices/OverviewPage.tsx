@@ -458,7 +458,7 @@ export function Workspace({
     show(status.angleTuning != null && status.ui?.angleTuningOnPerformance === true, ["performance"])
       ? <AngleTuningCard key="angle-tuning" snapshot={snapshot} />
       : null,
-    device && show(angleAssistAvailable(snapshot), ["performance"])
+    device && show(angleAssistAvailable(snapshot), ["overview", "performance"])
       ? <AngleAssistCard key="angle-assist" snapshot={snapshot} /> : null,
     show(has.sensor, ["performance"]) ? <SensorCard key="sensor" snapshot={snapshot} /> : null,
     show(has.wallhackScanning, ["performance"]) ? <SensorScanningCard key="wallhack-scanning" snapshot={snapshot} /> : null,

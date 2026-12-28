@@ -247,6 +247,9 @@ export const KEYBOARD_FRAME_RULES: Record<KeyboardClient["family"], () => Keyboa
     };
   },
 
+  // Same frames as MCHOSE.
+  magger: () => KEYBOARD_FRAME_RULES.mchose(),
+
   mchose: () => {
     const safe = new Set([
       0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0e, 0xa0, 0xa1,

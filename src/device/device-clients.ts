@@ -18,6 +18,7 @@ import { ViaKeyboardClient } from "./via-keyboard.ts";
 import { mouseReceiverRole, receiverKey } from "./mouse-receivers.ts";
 import { expandSharedLightspeed, SharedLightspeedDevice } from "./shared-lightspeed.ts";
 import { MchoseKeyboardClient } from "./mchose-keyboard.ts";
+import { MaggerKeyboardClient } from "./magger-keyboard.ts";
 import { AttackSharkR82KeyboardClient } from "./attackshark-r82-keyboard.ts";
 import type { PulsarClient, SupportedClient } from "@openmouse/protocol/drivers/registry";
 export { describeHidDevice } from "./hid-diagnostics.ts";
@@ -152,7 +153,7 @@ export async function prepareAutoConnectClient(client: SupportedClient): Promise
 export type { KeyboardClient };
 
 export function isKeyboardClient(client: SupportedClient | KeyboardClient): client is KeyboardClient {
-  return client instanceof WuqueKeyboardClient || client instanceof KochiKeyboardClient || client instanceof WootingKeyboardClient
+  return client instanceof MaggerKeyboardClient || client instanceof WuqueKeyboardClient || client instanceof KochiKeyboardClient || client instanceof WootingKeyboardClient
     || client instanceof RazerKeyboardClient || client instanceof LogitechKeyboardClient || client instanceof SteelSeriesKeyboardClient
     || client instanceof KeychronKeyboardClient || client instanceof ArbiterKeyboardClient || client instanceof MchoseKeyboardClient
     || client instanceof AulaKeyboardClient || client instanceof AulaF99ProKeyboardClient || client instanceof AulaHfdKeyboardClient
@@ -181,6 +182,7 @@ export function createKeyboardClient(device: HIDDevice): KeyboardClient | null {
   if (SteelSeriesKeyboardClient.isSupported(device)) return new SteelSeriesKeyboardClient(device);
   if (ArbiterKeyboardClient.isSupported(device)) return new ArbiterKeyboardClient(device);
   if (MchoseKeyboardClient.isSupported(device)) return new MchoseKeyboardClient(device);
+  if (MaggerKeyboardClient.isSupported(device)) return new MaggerKeyboardClient(device);
   if (AulaHfdKeyboardClient.isSupported(device)) return new AulaHfdKeyboardClient(device);
   if (AulaF99ProKeyboardClient.isSupported(device)) return new AulaF99ProKeyboardClient(device);
   if (AulaKeyboardClient.isSupported(device)) return new AulaKeyboardClient(device);

@@ -393,6 +393,8 @@ export function deviceImageCandidates(
   const push = (url: string) => {
     if (url && !urls.includes(url)) urls.push(url);
   };
+  // No art exists for it, so go straight to the placeholder instead of asking for a file that is not there.
+  if (/\bmagger\s*68\b/i.test(displayName)) return [imageUrl(UNKNOWN_KEYBOARD_FILENAME)];
   const resolved = resolveDeviceImageFilename(device, displayName);
   if (resolved !== UNKNOWN_DEVICE_FILENAME && resolved !== UNKNOWN_KEYBOARD_FILENAME) {
     push(imageUrl(resolved));

@@ -9,16 +9,20 @@
 
 **日本語**: [OpenMouse](https://github.com/OpenMouse-Project/openmouse) に「角度アシスト」を加えた、非公式の改変版です（2026-12-28 改変）。
 マウスを左右に振ると、持ち方の傾きを測り、横の動きが水平になる角度調整（Angle Tune）の値をマウスに書き込めます。
+キーボード Luminkey Magger68 の設定も、同じ画面で見られます（表示専用）。
 ライセンスは元と同じ GNU AGPL-3.0、無保証です。この版の不具合を、元の OpenMouse へ報告しないでください。
 
 ### What was changed
 
-- **Angle assist** on the Performance tab (`src/features/angle-assist/`): swipe left and right, and it measures
+- **Angle assist** on the Overview and Performance tabs (`src/features/angle-assist/`): swipe left and right, and it measures
   how the mouse sits in your hand, works out the angle tuning that levels your swipes, writes it to the
   mouse and lets you measure again to check. It appears for any mouse whose driver can write the sensor angle.
 - **Angle tuning for Lamzu's own mice** (vendor id `37b0`, `src/device/lamzu-angle.ts`). Upstream has it for
   LunaFury mice only. Reading was confirmed on a Paro Aurora with its 8K receiver (`37b0:000e`). Writing has
   only been tested against a simulated mouse so far; every write is read back before it counts as saved.
+- **Luminkey Magger68, view only** (`19f5:fe24`, `src/device/magger-keyboard.ts`): shows the profile, report rate,
+  lighting, locks and the actuation of every key. It speaks the same frames as MCHOSE's "glw" keyboards. Nothing
+  is ever written to the keyboard: the code only accepts four read commands.
 - A source link and a note about this fork under Settings > About, and `start.cmd` for Windows.
 
 ### Run it on Windows

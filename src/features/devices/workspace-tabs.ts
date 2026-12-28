@@ -67,6 +67,7 @@ function keyboardSettingsTabs(family?: string, logitech?: LogitechPerformanceVal
     return tabs;
   }
   if (family === "kochi") return ["overview"];
+  if (family === "magger") return ["overview", "performance"];
   if (family === "keychron") return ["overview", "performance", "buttons", "profiles", "advanced"];
   if (family === "wooting") return ["overview", "performance", "lighting", "profiles", "advanced"];
   if (family === "razer") return ["overview", "performance", "lighting"];

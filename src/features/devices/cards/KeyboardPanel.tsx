@@ -15,6 +15,7 @@ const RedragonKeyboardPanel = lazy(() => import("./RedragonKeyboardPanel").then(
 const KeychronKeyboardPanel = lazy(() => import("./KeychronKeyboardPanel").then(({ KeychronKeyboardPanel }) => ({ default: KeychronKeyboardPanel })));
 const RazerKeyboardPanel = lazy(() => import("./RazerKeyboardPanel").then(({ RazerKeyboardPanel }) => ({ default: RazerKeyboardPanel })));
 const MchoseKeyboardPanel = lazy(() => import("./MchoseKeyboardPanel").then(({ MchoseKeyboardPanel }) => ({ default: MchoseKeyboardPanel })));
+const MaggerKeyboardPanel = lazy(() => import("../../magger/MaggerKeyboardPanel").then(({ MaggerKeyboardPanel }) => ({ default: MaggerKeyboardPanel })));
 const AulaKeyboardPanel = lazy(() => import("./AulaKeyboardPanel").then(({ AulaKeyboardPanel }) => ({ default: AulaKeyboardPanel })));
 const AulaF99ProPanel = lazy(() => import("./AulaKeyboardPanel").then(({ AulaF99ProPanel }) => ({ default: AulaF99ProPanel })));
 const AulaHfdKeyboardPanel = lazy(() => import("./AulaKeyboardPanel").then(({ AulaHfdKeyboardPanel }) => ({ default: AulaHfdKeyboardPanel })));
@@ -90,6 +91,7 @@ export function KeyboardPanel({ snapshot }: { snapshot: ControlSnapshot }): Reac
   if (keyboard.family === "holtek") return <Suspense fallback={null}><HoltekKeyboardPanel snapshot={snapshot} /></Suspense>;
   if (keyboard.family === "ajazz") return <Suspense fallback={null}><AjazzKeyboardPanel snapshot={snapshot} /></Suspense>;
   if (keyboard.family === "mchose") return <Suspense fallback={null}><MchoseKeyboardPanel snapshot={snapshot} /></Suspense>;
+  if (keyboard.family === "magger") return <Suspense fallback={null}><MaggerKeyboardPanel snapshot={snapshot} /></Suspense>;
   if (keyboard.family === "aula") return <Suspense fallback={null}><AulaKeyboardPanel snapshot={snapshot} /></Suspense>;
   if (keyboard.family === "aula-f99pro") return <Suspense fallback={null}><AulaF99ProPanel snapshot={snapshot} /></Suspense>;
   if (keyboard.family === "aula-hfd") return <Suspense fallback={null}><AulaHfdKeyboardPanel snapshot={snapshot} /></Suspense>;

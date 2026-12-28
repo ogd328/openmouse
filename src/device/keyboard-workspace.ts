@@ -6,6 +6,7 @@ import type { Yc500Lighting } from '@openmouse/keyboard-protocol/attackshark';
 import type { GloriousCommand, GloriousWorkspace } from './glorious-workspace.ts';
 import type { M484Command } from './redragon-keyboard.ts';
 import type { MchoseCommand, MchoseWorkspace } from './mchose-workspace.ts';
+import type { MaggerWorkspace } from './magger-keyboard.ts';
 import type { WuqueGlobalState, WuqueKeyState, WuqueLightingState } from '@openmouse/keyboard-protocol/drivers';
 import type { KeyboardStatus } from '@openmouse/keyboard-protocol/drivers';
 import type { LogitechOnboardMemory } from '@openmouse/keyboard-protocol/logitech';
@@ -67,6 +68,7 @@ export interface KeyboardWorkspace {
   arbiter?: ArbiterWorkspace | null;
   glorious?: GloriousWorkspace | null;
   mchose?: MchoseWorkspace | null;
+  magger?: MaggerWorkspace | null;
   holtek?: HoltekKeyboardState | null;
   ajazz?: AjazzAk820ProState | null;
   aula?: AulaWorkspace | null;

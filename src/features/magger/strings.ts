@@ -1,0 +1,78 @@
+import type { InterfaceLocale } from "../settings/interface-preferences";
+
+/** Kept beside the feature so it merges cleanly with upstream. Other languages fall back to English. */
+const en = {
+  readOnly: "View only. This app reads the settings and never writes to this keyboard. Change them in the LUMINKEY driver.",
+  refresh: "Read again",
+  usbId: "USB ID",
+  profile: "Profile",
+  profileValue: "{n} of {total}",
+  system: "Key layout",
+  windows: "Windows",
+  mac: "Mac",
+  macNote: "The keyboard is set to its Mac layout. On Windows, the Win and Alt keys may be swapped.",
+  lighting: "Lighting",
+  brightness: "Brightness",
+  settings: "Settings",
+  polling: "Report rate",
+  winLock: "Windows key lock",
+  altTabLock: "Alt + Tab lock",
+  altF4Lock: "Alt + F4 lock",
+  tachyon: "Tachyon mode",
+  bottomRt: "Bottom rapid trigger",
+  on: "On",
+  off: "Off",
+  keys: "Actuation by key",
+  keysNote: "Actuation point in mm. Select a key to see the rest.",
+  actuation: "Actuation point",
+  rapidTrigger: "Rapid trigger",
+  rtPress: "Rapid trigger, press",
+  rtRelease: "Rapid trigger, release",
+  topZone: "Top dead zone",
+  bottomZone: "Bottom dead zone",
+  noSlot: "The keyboard does not name this key, so it has no value to show.",
+  pick: "Select a key.",
+  reading: "Reading the keyboard",
+  compare: "Read the way MCHOSE keyboards store them. Compare with the LUMINKEY driver before relying on a value.",
+} as const;
+
+export type MaggerString = keyof typeof en;
+
+const ja: Record<MaggerString, string> = {
+  readOnly: "表示専用です。設定を読み取るだけで、このキーボードには書き込みません。変更は LUMINKEY のソフトで行ってください。",
+  refresh: "読み直す",
+  usbId: "USB ID",
+  profile: "プロファイル",
+  profileValue: "{n} / {total}",
+  system: "キー配列",
+  windows: "Windows 用",
+  mac: "Mac 用",
+  macNote: "キーボードが Mac 用の配列になっています。Windows では Win キーと Alt キーが入れ替わることがあります。",
+  lighting: "ライト",
+  brightness: "明るさ",
+  settings: "設定",
+  polling: "ポーリングレート",
+  winLock: "Win キーのロック",
+  altTabLock: "Alt + Tab のロック",
+  altF4Lock: "Alt + F4 のロック",
+  tachyon: "Tachyon モード",
+  bottomRt: "底打ち時のラピッドトリガー",
+  on: "オン",
+  off: "オフ",
+  keys: "キーごとの作動点",
+  keysNote: "数字は作動点（mm）です。キーを選ぶと、ほかの値も見られます。",
+  actuation: "作動点",
+  rapidTrigger: "ラピッドトリガー",
+  rtPress: "ラピッドトリガー（押すとき）",
+  rtRelease: "ラピッドトリガー（離すとき）",
+  topZone: "上側のデッドゾーン",
+  bottomZone: "底側のデッドゾーン",
+  noSlot: "キーボードがこのキーの位置を示していないため、値を表示できません。",
+  pick: "キーを選んでください。",
+  reading: "キーボードを読み取っています",
+  compare: "MCHOSE のキーボードと同じ読み方で表示しています。値を当てにする前に、LUMINKEY のソフトと見比べてください。",
+};
+
+export function maggerText(locale: InterfaceLocale, key: MaggerString, vars: Record<string, string | number> = {}): string {
+  return (locale === "ja" ? ja : en)[key].replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? ""));
+}

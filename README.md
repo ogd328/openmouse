@@ -1,3 +1,42 @@
+# OpenMouse + Angle assist (unofficial fork)
+
+> **This is a modified version of [OpenMouse](https://github.com/OpenMouse-Project/openmouse).**
+> Modified by [ogd328](https://github.com/ogd328) on 2026-12-28, based on upstream commit
+> [`dd076bc`](https://github.com/OpenMouse-Project/openmouse/commit/dd076bc629fcb687b8f0c2404c55752afe158e89).
+> It is not made, endorsed or supported by the OpenMouse project, so please report problems with this
+> version here, not upstream. Like the original, it is licensed under the [GNU AGPL-3.0](LICENSE) and comes
+> without warranty.
+
+**日本語**: [OpenMouse](https://github.com/OpenMouse-Project/openmouse) に「角度アシスト」を加えた、非公式の改変版です（2026-12-28 改変）。
+マウスを左右に振ると、持ち方の傾きを測り、横の動きが水平になる角度調整（Angle Tune）の値をマウスに書き込めます。
+ライセンスは元と同じ GNU AGPL-3.0、無保証です。この版の不具合は、元の OpenMouse ではなくこちらへお願いします。
+
+### What was changed
+
+- **Angle assist** on the Performance tab (`src/features/angle-assist/`): swipe left and right, and it measures
+  how the mouse sits in your hand, works out the angle tuning that levels your swipes, writes it to the
+  mouse and lets you measure again to check. It appears for any mouse whose driver can write the sensor angle.
+- **Angle tuning for Lamzu's own mice** (vendor id `37b0`, `src/device/lamzu-angle.ts`). Upstream has it for
+  LunaFury mice only. Reading was confirmed on a Paro Aurora with its 8K receiver (`37b0:000e`). Writing has
+  only been tested against a simulated mouse so far; every write is read back before it counts as saved.
+- A source link and a note about this fork under Settings > About, and `start.cmd` for Windows.
+
+### Run it on Windows
+
+Needs [Node.js](https://nodejs.org/) and Chrome.
+
+```bash
+npm ci
+npx vite build
+```
+
+Then open `start.cmd`. It serves the app on `http://localhost:5178` and opens it in Chrome. After changing the
+code, run `npx vite build` again.
+
+The original README follows.
+
+---
+
 # OpenMouse
 
 <a href="https://trendshift.io/repositories/103495?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-103495" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/103495/daily?language=TypeScript" alt="OpenMouse-Project%2Fopenmouse | Trendshift" width="250" height="55"/></a>

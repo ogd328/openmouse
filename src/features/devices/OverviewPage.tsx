@@ -27,6 +27,7 @@ const KeychronNapeLayers = lazy(() => import("./KeychronNapeLayers").then((m) =>
 const Profiles = lazy(() => import("../profiles/Profiles").then((m) => ({ default: m.Profiles })));
 const MagneticButtons = lazy(() => import("./MagneticButtons").then((m) => ({ default: m.MagneticButtons })));
 const Superstrike = lazy(() => import("../superstrike/Superstrike").then((m) => ({ default: m.Superstrike })));
+import { AngleAssistCard, angleAssistAvailable } from "../angle-assist/AngleAssistCard";
 import { ButtonMap, buttonMapAvailable } from "../buttons/ButtonMap";
 import { DpiCard } from "./cards/DpiCard";
 import { KeyboardPanel } from "./cards/KeyboardPanel";
@@ -457,6 +458,8 @@ export function Workspace({
     show(status.angleTuning != null && status.ui?.angleTuningOnPerformance === true, ["performance"])
       ? <AngleTuningCard key="angle-tuning" snapshot={snapshot} />
       : null,
+    device && show(angleAssistAvailable(snapshot), ["performance"])
+      ? <AngleAssistCard key="angle-assist" snapshot={snapshot} /> : null,
     show(has.sensor, ["performance"]) ? <SensorCard key="sensor" snapshot={snapshot} /> : null,
     show(has.wallhackScanning, ["performance"]) ? <SensorScanningCard key="wallhack-scanning" snapshot={snapshot} /> : null,
     show(has.wallhackCurves, ["performance"]) ? <DynamicSensitivityCard key="wallhack-curves" snapshot={snapshot} /> : null,

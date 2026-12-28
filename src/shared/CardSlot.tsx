@@ -55,6 +55,7 @@ const GLYPHS: Readonly<Record<string, LucideIcon>> = {
   "atk-dongle": Usb,
   "onboard-profile": Layers,
   "angle-tuning": RotateCw,
+  "angle-assist": RotateCw,
   // Surface calibration adjusts the sensor's tracking surface, so it reuses the
   // upstream sensor glyph instead of the profile layers.
   "surface-calibration": ScanEye,

@@ -1,4 +1,6 @@
 import { displayText } from "../../i18n/index";
+import { FORK_SOURCE_URL } from "../../shared/fork";
+import { angleText } from "../angle-assist/strings";
 import { analyticsAvailable, analyticsEnabled, ANALYTICS_READY_EVENT, setAnalyticsEnabled, track } from "../../platform/analytics";
 import { Globe, RotateCcw } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -247,6 +249,9 @@ export function InterfaceSettings({ snapshot }: { snapshot: ControlSnapshot }): 
       ) : null}
 
       <SettingsGroup id="settings-about" title={t(locale, "set.groupAbout")}>
+        <SettingRow title={angleText(locale, "forkTitle")} description={angleText(locale, "forkBody")}>
+          <a className="om-btn is-sm" href={FORK_SOURCE_URL} target="_blank" rel="noreferrer">{angleText(locale, "forkSource")}</a>
+        </SettingRow>
         <SettingRow title={t(locale, "set.version")} description={t(locale, "set.supportBody")}>
           <span className="om-badge">{displayText(locale, snapshot.buildLabel)}</span>
         </SettingRow>

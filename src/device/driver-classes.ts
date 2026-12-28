@@ -18,6 +18,7 @@
  *   active anyway). Strict reads use `C()` in controller.ts, which throws
  *   loudly rather than computing with half a module.
  */
+import { enableLamzuAngle } from "./lamzu-angle.ts";
 export type DriverModules = typeof import("@openmouse/protocol/drivers/endgame/egg-op1-hid")
   & typeof import("@openmouse/protocol/drivers/endgame/egg-we-control")
   & typeof import("@openmouse/protocol/drivers/atk/bitmouse-hid")
@@ -98,7 +99,10 @@ export function ensureDriverModules(): Promise<DriverModules> {
     import("@openmouse/protocol/drivers/atk/bitmouse-hid"),
     import("@openmouse/protocol/drivers/atk/hid"),
     import("@openmouse/protocol/drivers/lamzu-atlantis/hid"),
-    import("@openmouse/protocol/drivers/lamzu/hid"),
+    import("@openmouse/protocol/drivers/lamzu/hid").then((module) => {
+      enableLamzuAngle(module.LamzuHidClient);
+      return module;
+    }),
     import("@openmouse/protocol/drivers/logitech/hidpp"),
     import("@openmouse/protocol/drivers/logitech/onboard-profiles"),
     import("@openmouse/protocol/drivers/magnetic"),

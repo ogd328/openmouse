@@ -37,17 +37,21 @@ function Trail({ strokes, angle, label }: { strokes: readonly Stroke[]; angle: n
   const dx = Math.cos(radians) * VIEW_W * 0.42;
   const dy = Math.sin(radians) * VIEW_W * 0.42;
   return (
-    <svg className="angle-assist-trail" viewBox={`${-VIEW_W / 2} ${-VIEW_H / 2} ${VIEW_W} ${VIEW_H}`} aria-hidden="true">
-      <line className="angle-assist-horizon" x1={-VIEW_W / 2 + 12} x2={VIEW_W / 2 - 12} y1="0" y2="0" />
-      <text className="angle-assist-horizon-label" x={-VIEW_W / 2 + 12} y="14">{label}</text>
+    <svg viewBox={`${-VIEW_W / 2} ${-VIEW_H / 2} ${VIEW_W} ${VIEW_H}`} aria-hidden="true">
+      <line stroke="var(--line-3)" strokeDasharray="4 4" x1={-VIEW_W / 2 + 12} x2={VIEW_W / 2 - 12} y1="0" y2="0" />
+      <text fill="var(--text-3)" fontSize="10" x={-VIEW_W / 2 + 12} y="14">{label}</text>
       {strokes.map((stroke, index) => (
         <polyline
           key={index}
-          className="angle-assist-stroke"
+          fill="none"
+          stroke="var(--accent)"
+          strokeOpacity="0.38"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
           points={stroke.shape.map((point) => `${(point.x * scale).toFixed(1)},${(point.y * scale).toFixed(1)}`).join(" ")}
         />
       ))}
-      {angle === null ? null : <line className="angle-assist-axis" x1={-dx} y1={dy} x2={dx} y2={-dy} />}
+      {angle === null ? null : <line stroke="var(--text-1)" strokeWidth="2.4" strokeLinecap="round" x1={-dx} y1={dy} x2={dx} y2={-dy} />}
     </svg>
   );
 }
@@ -225,9 +229,9 @@ export function AngleAssistCard({ snapshot }: { snapshot: ControlSnapshot }): Re
       <small className="setting-note">{text("intro")}</small>
 
       <div ref={pad} className={`angle-assist-pad${phase === "measuring" ? " is-measuring" : ""}`}>
-        <strong className="angle-assist-headline">{phase === "idle" || phase === "failed" ? "" : headline}</strong>
+        <strong>{phase === "idle" || phase === "failed" ? "" : headline}</strong>
         <Trail strokes={strokes} angle={phase === "measuring" ? null : result?.angle ?? null} label={text("level")} />
-        <small className="angle-assist-detail">
+        <small className="setting-note">
           {result && phase !== "measuring" ? text("detail", {
             margin: degrees(result.margin), right: signedDegrees(result.right), left: signedDegrees(result.left), n: result.used,
           }) : ""}
@@ -243,14 +247,14 @@ export function AngleAssistCard({ snapshot }: { snapshot: ControlSnapshot }): Re
         </>
       ) : (
         <>
-          <p className={`angle-assist-message${phase === "failed" || phase === "write-failed" ? " is-warn" : ""}`} aria-live="polite">{message}</p>
+          <p className={phase === "failed" || phase === "write-failed" ? "setting-note-warning" : undefined} aria-live="polite">{message}</p>
           {tilt !== null && Math.abs(tilt) >= 0.75 ? (
             <small className="setting-note">{text(tilt > 0 ? "turnedRight" : "turnedLeft", { deg: degrees(tilt) })}</small>
           ) : null}
           {showsPlan && result.margin > NOISY_MARGIN ? <small className="setting-note setting-note-warning">{text("noisy")}</small> : null}
           {accelerated && result ? <small className="setting-note setting-note-warning">{text("accelerated")}</small> : null}
           {phase === "measuring" ? null : (
-            <div className="angle-assist-actions">
+            <div className="om-about-links">
               {canWrite ? (
                 <button type="button" className="om-btn is-primary" disabled={busy || pending} onClick={() => void write(advice.target)}>
                   {text("write", { value: signed(advice.target) })}

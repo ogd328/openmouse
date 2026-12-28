@@ -3,13 +3,13 @@
 > **This is a modified version of [OpenMouse](https://github.com/OpenMouse-Project/openmouse).**
 > Modified by [ogd328](https://github.com/ogd328) on 2026-12-28, based on upstream commit
 > [`dd076bc`](https://github.com/OpenMouse-Project/openmouse/commit/dd076bc629fcb687b8f0c2404c55752afe158e89).
-> It is not made, endorsed or supported by the OpenMouse project, so please report problems with this
-> version here, not upstream. Like the original, it is licensed under the [GNU AGPL-3.0](LICENSE) and comes
+> It is not made, endorsed or supported by the OpenMouse project, so please don't report problems with
+> this version there. Like the original, it is licensed under the [GNU AGPL-3.0](LICENSE) and comes
 > without warranty.
 
 **日本語**: [OpenMouse](https://github.com/OpenMouse-Project/openmouse) に「角度アシスト」を加えた、非公式の改変版です（2026-12-28 改変）。
 マウスを左右に振ると、持ち方の傾きを測り、横の動きが水平になる角度調整（Angle Tune）の値をマウスに書き込めます。
-ライセンスは元と同じ GNU AGPL-3.0、無保証です。この版の不具合は、元の OpenMouse ではなくこちらへお願いします。
+ライセンスは元と同じ GNU AGPL-3.0、無保証です。この版の不具合を、元の OpenMouse へ報告しないでください。
 
 ### What was changed
 
